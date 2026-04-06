@@ -1,0 +1,170 @@
+:root {
+    --primary-color: #6366f1;
+    --primary-soft: rgba(99, 102, 241, 0.1);
+    --secondary-color: #94a3b8;
+    --success-color: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.1);
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --radius: 1rem;
+}
+
+body {
+    background: var(--bg-gradient);
+    font-family: 'Outfit', sans-serif;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.app-container {
+    padding-bottom: 3rem;
+}
+
+/* Glassmorphism Classes */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Icons and Boxes */
+.icon-box {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    font-size: 1.5rem;
+}
+
+.bg-primary-soft { background-color: var(--primary-soft); }
+.bg-success-soft { background-color: var(--success-soft); }
+
+/* Table Styling */
+.custom-table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.custom-table thead th {
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--secondary-color);
+    padding: 0 1rem;
+}
+
+.custom-table tbody tr {
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-table tbody tr:hover {
+    background: #fdfdfd;
+    transform: scale(1.01);
+}
+
+.custom-table td {
+    padding: 1.25rem 1rem;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.custom-table td:first-child {
+    border-left: 1px solid #f1f5f9;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+}
+
+.custom-table td:last-child {
+    border-right: 1px solid #f1f5f9;
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+/* Avatar Mini */
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-right: 12px;
+}
+
+/* Button & Forms Update */
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 0.6rem;
+    box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #4f46e5;
+    transform: translateY(-1px);
+}
+
+.form-control, .form-select, .input-group-text {
+    border-radius: 0.6rem;
+    border: 1px solid #e2e8f0;
+    padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary {
+    border-color: #e2e8f0;
+    color: #64748b;
+}
+
+/* Custom Animation classes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Toast styling override */
+.toast-container {
+    z-index: 1060;
+}
